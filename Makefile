@@ -48,6 +48,9 @@ Plugins/%.esp: %.esp
 Scripts/%.pex: Scripts/Source/User/%.psc
 	$(PSC) $* -o=Scripts $(PSCFLAGS)
 
+# Add `.git` as NOOP argument in case ASSETS is blank.
+ASSETFILES = $(call GetGitFiles,.git $(ASSETS))
+
 # Create release archive.
-%.zip: $$(PLUGINS) $$(PSCSRC) $$(PSCDST) $$(call GetGitFiles,$(ASSETS))
+%.zip: $$(PLUGINS) $$(PSCSRC) $$(PSCDST) $$(ASSETFILES)
 	$(ZIP) $@ -- $^
