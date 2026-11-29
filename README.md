@@ -4,6 +4,8 @@ Makefile for building ESP plugins with [Spriggit].
 
 Requires GNU Make and Git. Works on both Windows and Linux (Arch).
 
+[Spriggit]: https://github.com/Mutagen-Modding/Spriggit
+
 ## Project structure
 
 ```
@@ -48,7 +50,7 @@ ASSETS = fomod
 PSCFLAGS = -i="Scripts\Source\User;Scripts\Source;Scripts\Source\Base" -f=Institute_Papyrus_Flags.flg
 ```
 
-## `.gititnore` template
+## `.gitignore` template
 
 ```gitignore
 # Built files
@@ -112,5 +114,4 @@ You can copy them from here:
 -NoExit -Command "$env:Path += ';../Papyrus Compiler'"
 ```
 
-[spriggit]: https://github.com/Mutagen-Modding/Spriggit
 [`make -f`]: https://www.gnu.org/software/make/manual/html_node/Options-Summary.html#index-_002d_002dmakefile-2
