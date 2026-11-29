@@ -53,7 +53,11 @@ ASSETFILES = $(call GetGitFiles,.git $(ASSETS))
 NOOPSPEC = "*.*" ":!*.*"
 # Generate arguments for git-archive to add specified files from worktree.
 GitArchiveAddFiles = $(foreach f,$1,--prefix=$(dir $f) --add-file=$f)
+# Files with substitutions need to be added from index instead of worktree.
+SUBSTFILES = $(shell git ls-files ":(attr:export-subst)")
+# Generate arguments for git-archive to add specified files from worktree or index (if they use substitutions).
+GitArchiveAddFilesSmart = $(call GitArchiveAddFiles,$(filter-out $(SUBSTFILES),$1)) --prefix= -- $(or $(filter $(SUBSTFILES),$1),$(NOOPSPEC))
 
 # Create release archive.
 %.zip: $$(PLUGINS) $$(PSCSRC) $$(PSCDST) $$(ASSETFILES)
-	git archive -o $@ $(call GitArchiveAddFiles,$^) HEAD $(NOOPSPEC)
+	git archive -o $@ HEAD $(call GitArchiveAddFilesSmart,$^)
