@@ -52,7 +52,7 @@ ASSETFILES = $(call GetGitFiles,.git $(ASSETS))
 # Pathspec contradiction that matches nothing without raising errors.
 NOOPSPEC = "*.*" ":!*.*"
 # Generate arguments for git-archive to add specified files from worktree.
-GitArchiveAddFiles = $(foreach f,$1,--prefix=$(dir $f) --add-file=$f)
+GitArchiveAddFiles = $(foreach f,$1,--prefix=$(patsubst ./%,%,$(dir $f)) --add-file=$f)
 # Files with substitutions need to be added from index instead of worktree.
 SUBSTFILES = $(shell git ls-files ":(attr:export-subst)")
 # Generate arguments for git-archive to add specified files from worktree or index (if they use substitutions).
