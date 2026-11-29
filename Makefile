@@ -22,8 +22,8 @@ PSCDST = $(patsubst Scripts/Source/User/%.psc,Scripts/%.pex,$(PSCSRC))
 
 .PHONY: build serialize deserialize compile
 build: $$(PROJECT).zip
-deserialize: $(PLUGINS)
-serialize: $(patsubst %,Plugins/%,$(PLUGINS))
+deserialize: $$(PLUGINS)
+serialize: $$(patsubst %,Plugins/%,$$(PLUGINS))
 compile: $$(PSCDST)
 
 # GNU Make hackery to support filenames with spaces.
