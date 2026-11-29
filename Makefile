@@ -11,8 +11,6 @@ SPRIGGIT = Spriggit.CLI.exe
 PSC = "../Papyrus Compiler/PapyrusCompiler.exe"
 # Papyrus compiler options.
 PSCFLAGS =
-# ZIP works in libarchive tar (tar Windows, bsdtar on Arch), but not GNU tar.
-ZIP = $(lastword $(shell bsdtar --version 2>&1 && echo bsdtar || echo tar)) --format=zip -cf
 
 # For lazy expansion of prerequisites.
 .SECONDEXPANSION:
@@ -51,6 +49,11 @@ Scripts/%.pex: Scripts/Source/User/%.psc
 # Add `.git` as NOOP argument in case ASSETS is blank.
 ASSETFILES = $(call GetGitFiles,.git $(ASSETS))
 
+# Pathspec contradiction that matches nothing without raising errors.
+NOOPSPEC = "*.*" ":!*.*"
+# Generate arguments for git-archive to add specified files from worktree.
+GitArchiveAddFiles = $(foreach f,$1,--prefix=$(dir $f) --add-file=$f)
+
 # Create release archive.
 %.zip: $$(PLUGINS) $$(PSCSRC) $$(PSCDST) $$(ASSETFILES)
-	$(ZIP) $@ -- $^
+	git archive -o $@ $(call GitArchiveAddFiles,$^) HEAD $(NOOPSPEC)
