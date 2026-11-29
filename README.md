@@ -65,6 +65,29 @@ PSCFLAGS = -i="Scripts\Source\User;Scripts\Source;Scripts\Source\Base" -f=Instit
 /meta.ini
 ```
 
+## Git export substitutions
+
+Placeholders in files with the [`export-subst`] attribute are expanded
+when those files are added to release archives.
+
+> [!NOTE]
+>
+> Uncommited changes in files with the [`export-subst`] attribute are ignored
+> when adding them to release archives.
+
+For example, you can use [`%(describe)`] to generate version info for your
+[FOMOD] from Git tags:
+
+```xml
+<fomod>
+  <Version>$Format:%(describe:tags)$</Version>
+</fomod>
+```
+
+[`export-subst`]: https://git-scm.com/docs/gitattributes#_export_subst
+[`%(describe)`]: https://git-scm.com/docs/git-log#Documentation/git-log.txt-describeoption
+[FOMOD]: https://fomod-docs.readthedocs.io/en/latest/tutorial.html
+
 ## MO2 setup
 
 If your [project structure](#mod-project-structure) matches installed mod layout,
